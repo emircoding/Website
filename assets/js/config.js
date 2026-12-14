@@ -45,7 +45,7 @@ window.AZN_CONFIG = {
   mobileDeEmbed: "https://home.mobile.de/AutomobilzentrumNagold",
 
   // ===== Fahrzeugankauf =====
-  // Der Ankauf hat eine eigene Website „Ankauf Station“ (Repository „ankauf-station“). Alle „Ankauf“-Links
+  // Der Ankauf hat eine eigene Website „Ankauf Station“ (Repository „ankaufstatiom“). Alle „Ankauf“-Links
   // der Hauptseite führen dorthin; alte Links auf …/#ankauf werden automatisch weitergeleitet.
   ankaufUrl: "https://ankauf.automobilzentrumnagold.de",
 
