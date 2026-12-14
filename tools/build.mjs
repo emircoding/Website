@@ -211,7 +211,7 @@ ${header("")}
       <div class="hero__bottom">
         <div class="hero__ctas">
           <a class="btn" href="fahrzeuge.html">Fahrzeuge entdecken ${I.arrow}</a>
-          <a class="link-arrow" data-href="ankauf" href="${ANKAUF}">Auto verkaufen ${I.arrow}</a>
+          <a class="link-arrow" href="${ANKAUF}#bewerten">Auto verkaufen ${I.arrow}</a>
         </div>
         <p class="hero__meta">Ankauf<br>Verkauf<br>Finanzierung</p>
       </div>
