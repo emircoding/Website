@@ -84,7 +84,7 @@ Auf der Startseite gibt es dazu einen animierten Teaser „Unser Bestand – liv
 
 ## Fahrzeugankauf → eigene Website
 
-Der Ankauf läuft über eine **eigene Website** im gleichen Design: **https://ankauf.automobilzentrumnagold.de** (Repository `ankauf-nagold`).
+Der Ankauf läuft über eine **eigene Website** im gleichen Design – die **„Ankauf Station“**: **https://ankauf.automobilzentrumnagold.de** (Repository `ankauf-station`).
 Alle „Ankauf“-Links dieser Seite (Menü, „Auto verkaufen“, „Auto bewerten“, Footer) führen dorthin. Alte Links auf `…/#ankauf` werden automatisch weitergeleitet.
 Die Adresse steht in `assets/js/config.js` unter `ankaufUrl`.
 ⚠️ Die Ankauf-Seite hat ihre **eigene** `config.js` – ändern sich Adresse, Telefon oder E-Mail, bitte **in beiden Repositories** anpassen.

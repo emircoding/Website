@@ -150,7 +150,7 @@ const footer = `
       <div>
         <h5>Service</h5>
         <ul>
-          <li><a data-href="ankauf" href="${ANKAUF}">Fahrzeugankauf</a></li>
+          <li><a data-href="ankauf" href="${ANKAUF}">Ankauf Station</a></li>
           <li><a href="/#leistungen">Finanzierung</a></li>
           <li><a href="/#leistungen">Inzahlungnahme</a></li>
           <li><a href="/#kontakt">Probefahrt vereinbaren</a></li>
