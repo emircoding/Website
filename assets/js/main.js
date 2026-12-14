@@ -100,8 +100,10 @@
     return String(C.mobileDeEmbed || "").trim();
   }
   function mobileDeEmbed() {
-    var box = document.querySelector("[data-mde-embed]");
-    if (!box) return;
+    // Startseite (Vorschau) und Seite „Fahrzeuge“ (groß) – jedes Fenster einzeln
+    document.querySelectorAll("[data-mde-embed]").forEach(mobileDeBox);
+  }
+  function mobileDeBox(box) {
     var st = box.querySelector(".mde-frame__state"), status = box.querySelector("[data-mde-status]"), url = mobileDeEmbedUrl();
     if (!url) {
       // Noch keine mobile.de-Kunden-ID in config.js → freundlicher Hinweis für Besucher statt leerem Rahmen
@@ -151,6 +153,7 @@
     function set(o) {
       mem = { v: VERSION, external: !!o.external, decided: true, ts: new Date().toISOString() };
       try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* privat-modus: gilt für diese Seite */ }
+      close(); // Entscheidung getroffen (auch über „Bestand von mobile.de laden“) → Hinweis ausblenden
       document.dispatchEvent(new CustomEvent("azn:consent"));
     }
     var el;

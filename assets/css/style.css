@@ -1090,3 +1090,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .star { animation: none !important; }
 }
 .split__visual { --cut: #1a1a1d; }
+
+/* Startseite: echter mobile.de-Bestand als Vorschau (statt Platzhalter-Grafik) */
+.stock__live { align-self: stretch; }
+.stock__live .mde-frame__body { height: clamp(460px, 62vh, 640px); min-height: 0; max-height: none; }
+.stock__live .mde-frame__state { padding: 20px; }
+.stock__live .mde-gate p { font-size: 14px; }
+@media (max-width: 720px) { .stock__live .mde-frame__body { height: 520px; } }

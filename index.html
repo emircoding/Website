@@ -26,7 +26,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=0755ff38">
+<link rel="stylesheet" href="assets/css/style.css?v=04aee276">
 </head>
 <body>
 <div class="preloader" aria-hidden="true"><div>
@@ -162,16 +162,19 @@
           <a class="link-arrow" data-href="mobilede" href="#" target="_blank" rel="noopener">Auf mobile.de <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <a class="stock__visual" href="fahrzeuge.html" data-reveal="scale" aria-label="Zum Fahrzeugbestand">
+      <div class="mde-frame stock__live" data-reveal="scale">
         <div class="mde-frame__bar">
           <span class="mde-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="mde-frame__live"><i></i>Von mobile.de</span>
-          <span class="stock__brand">mobile<b>.de</b></span>
+          <span class="mde-frame__live"><i></i>Live von mobile.de</span>
+          <a class="mde-frame__open" href="fahrzeuge.html">Großansicht <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="stock__rows" aria-hidden="true">
-          <div class="stock__row" style="--i:0"><span class="stock__thumb"></span><span class="stock__lines"><i></i><i></i><i></i></span><span class="stock__price"></span></div><div class="stock__row" style="--i:1"><span class="stock__thumb"></span><span class="stock__lines"><i></i><i></i><i></i></span><span class="stock__price"></span></div><div class="stock__row" style="--i:2"><span class="stock__thumb"></span><span class="stock__lines"><i></i><i></i><i></i></span><span class="stock__price"></span></div><div class="stock__row" style="--i:3"><span class="stock__thumb"></span><span class="stock__lines"><i></i><i></i><i></i></span><span class="stock__price"></span></div>
+        <div class="mde-frame__body" data-mde-embed>
+          <div class="mde-frame__state">
+            <span class="mde__logo">mobile<b>.de</b></span>
+            <span class="mde__txt" data-mde-status>Bestand wird geladen …</span>
+          </div>
         </div>
-      </a>
+      </div>
     </div>
   </section>
 
@@ -389,6 +392,6 @@
 <a class="fab" data-href="wa" href="https://wa.me/4915901484988" target="_blank" rel="noopener" aria-label="WhatsApp schreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg></a>
 
 <script src="assets/js/config.js?v=c1311dfa"></script>
-<script src="assets/js/main.js?v=1ae4a9d9"></script>
+<script src="assets/js/main.js?v=1048ede0"></script>
 </body>
 </html>

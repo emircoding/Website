@@ -264,16 +264,19 @@ ${header("")}
           <a class="link-arrow" data-href="mobilede" href="#" target="_blank" rel="noopener">Auf mobile.de ${I.ext}</a>
         </div>
       </div>
-      <a class="stock__visual" href="fahrzeuge.html" data-reveal="scale" aria-label="Zum Fahrzeugbestand">
+      <div class="mde-frame stock__live" data-reveal="scale">
         <div class="mde-frame__bar">
           <span class="mde-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="mde-frame__live"><i></i>Von mobile.de</span>
-          <span class="stock__brand">mobile<b>.de</b></span>
+          <span class="mde-frame__live"><i></i>Live von mobile.de</span>
+          <a class="mde-frame__open" href="fahrzeuge.html">Großansicht ${I.arrow}</a>
         </div>
-        <div class="stock__rows" aria-hidden="true">
-          ${[0, 1, 2, 3].map((i) => `<div class="stock__row" style="--i:${i}"><span class="stock__thumb"></span><span class="stock__lines"><i></i><i></i><i></i></span><span class="stock__price"></span></div>`).join("")}
+        <div class="mde-frame__body" data-mde-embed>
+          <div class="mde-frame__state">
+            <span class="mde__logo">mobile<b>.de</b></span>
+            <span class="mde__txt" data-mde-status>Bestand wird geladen …</span>
+          </div>
         </div>
-      </a>
+      </div>
     </div>
   </section>
 
