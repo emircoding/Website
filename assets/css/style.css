@@ -1097,3 +1097,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stock__live .mde-frame__state { padding: 20px; }
 .stock__live .mde-gate p { font-size: 14px; }
 @media (max-width: 720px) { .stock__live .mde-frame__body { height: 520px; } }
+
+/* Kontakt: statt Formular → Anfrage über die Ankauf Station */
+.contact-go {
+  position: relative; overflow: hidden; align-self: start; display: grid; justify-items: start; gap: 18px;
+  padding: clamp(28px, 4vw, 56px); border-radius: var(--radius, 14px);
+  background: radial-gradient(90% 80% at 85% 0%, #2c2c31 0%, #111113 55%, #0b0b0c 100%);
+  box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .55);
+}
+.contact-go__mark { width: clamp(84px, 9vw, 124px); height: auto; overflow: visible; margin-bottom: 6px; }
+.contact-go__mark path { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.contact-go__mark .s1 { stroke: var(--white); }
+.contact-go__mark .s2 { stroke: #8b8b91; }
+.contact-go h3 { font-family: var(--f-display); font-size: clamp(28px, 3vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+.contact-go h3 em { font-style: normal; color: #9a9aa0; }
+.contact-go > p { color: #c9c9cd; font-size: 17px; line-height: 1.6; max-width: 34em; margin-bottom: 8px; }
+.contact-go__alt { width: 100%; margin-top: 18px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.contact-go__alt p { color: #9a9aa0; font-size: 15px; margin-bottom: 16px; }
+.contact-go__links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-go__links .btn svg { width: 16px; height: 16px; }
+@media (max-width: 560px) { .contact-go .btn { width: 100%; justify-content: center; } .contact-go__links { display: grid; } }

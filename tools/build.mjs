@@ -255,7 +255,7 @@ ${header("")}
           <span class="service__icon">${I.euro}</span>
           <h3>Finanzierung</h3>
           <p>Flexible Raten, passend zu Ihrem Budget – wir beraten Sie und vermitteln die Finanzierung über unsere Partnerbank.</p>
-          <a class="link-arrow" href="#kontakt" data-topic="Finanzierung">Beratung anfragen ${I.arrow}</a>
+          <a class="link-arrow" href="#kontakt">Beratung anfragen ${I.arrow}</a>
         </article>
       </div>
     </div>
@@ -367,23 +367,20 @@ ${header("")}
           <div class="contact__block" data-reveal><h4>E-Mail</h4><a data-href="mail" href="#"><span data-cfg="email"></span></a></div>
           <div class="contact__block" data-reveal><h4>Öffnungszeiten</h4><dl class="hours" data-hours></dl><span class="open-badge" data-open-badge><i></i><span>Öffnungszeiten</span></span></div>
         </div>
-        <form class="form" data-contact-form data-reveal novalidate>
-          <h3>Anfrage senden</h3>
-          <div class="field field--full"><label for="topic">Anliegen</label>
-            <select id="topic" name="topic"><option>Fahrzeugkauf</option><option>Probefahrt</option><option>Suchauftrag</option><option>Finanzierung</option><option>Sonstiges</option></select></div>
-          <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field field--full"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-          <div class="field field--full"><label for="car">Fahrzeug (optional)</label><input id="car" name="car" placeholder="z. B. BMW 320d aus Ihrem Bestand oder Ihr Wunschauto"></div>
-          <div class="field field--full"><label for="message">Nachricht *</label><textarea id="message" name="message" required placeholder="Ihre Nachricht an uns"></textarea></div>
-          <input type="hidden" name="art" value="kontakt">
-          <div class="hp" aria-hidden="true"><label>Website <input name="website_url" tabindex="-1" autocomplete="off"></label></div>
-          <div class="form__actions">
-            <button class="btn" type="submit">Anfrage absenden ${I.arrow}</button>
-            <button class="btn btn--ghost" type="button" data-wa-send>${I.chat} Per WhatsApp</button>
+        <div class="contact-go dark" data-reveal>
+          <svg class="contact-go__mark" viewBox="0 0 124 72" aria-hidden="true"><path class="s1" d="${SW_LINE1}"/><path class="s2" d="${SW_LINE2}"/></svg>
+          <span class="eyebrow">Anfrage</span>
+          <h3>Ihre Anfrage über unsere <em>Ankauf Station.</em></h3>
+          <p>Sie möchten Ihr Auto verkaufen? Fahrzeugdaten in drei Schritten eingeben und ein unverbindliches Angebot erhalten.</p>
+          <a class="btn btn--light" href="${ANKAUF}#bewerten">Zur Anfrage ${I.arrow}</a>
+          <div class="contact-go__alt">
+            <p>Fragen zu unserem Bestand, Probefahrt oder Finanzierung? Gern direkt:</p>
+            <div class="contact-go__links">
+              <a class="btn btn--ghost" data-href="tel" href="#">${I.phone} Anrufen</a>
+              <a class="btn btn--ghost" data-href="wa" href="#" target="_blank" rel="noopener">${I.chat} WhatsApp</a>
+            </div>
           </div>
-          <p class="form__note">Beim Absenden wählen Sie Ihre E-Mail-App (oder WhatsApp) – die Nachricht an uns ist dort fertig vorbereitet. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        </form>
+        </div>
       </div>
     </div>
   </section>
@@ -444,7 +441,7 @@ ${header("fahrzeuge")}
       <h2 data-split>Nicht das Richtige<br>dabei?</h2>
       <p data-reveal>Sagen Sie uns, was Sie suchen – wir finden Ihr Wunschfahrzeug über unser Händlernetzwerk.</p>
       <div class="actions" data-reveal>
-        <a class="btn btn--light" href="index.html?anliegen=Suchauftrag#kontakt">Suchauftrag senden ${I.arrow}</a>
+        <a class="btn btn--light" data-href="tel" href="#">${I.phone} Jetzt anrufen</a>
         <a class="btn btn--ghost" data-href="wa" href="#" target="_blank" rel="noopener">${I.chat} WhatsApp</a>
       </div>
     </div>
@@ -525,7 +522,6 @@ const datenschutz = legalPage("Datenschutz", "/datenschutz", "Datenschutz", `
 
   <h2>6. Kontaktaufnahme</h2>
   <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, Kontaktdaten, Inhalt Ihrer Anfrage, Angaben zu einem Fahrzeug) zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag (z. B. Fahrzeugkauf, Ankauf, Finanzierung) gerichtet ist, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
-  <p><strong>Formulare:</strong> Die Formulare auf dieser Website senden <strong>keine Daten an unseren Server</strong>. Beim Absenden wählen Sie, womit Sie uns die Nachricht schicken möchten – Ihre E-Mail-App, Gmail, Outlook oder WhatsApp. Dort öffnet sich eine vorausgefüllte Nachricht, die Sie selbst prüfen, ergänzen (z. B. Fotos anhängen) und absenden. Für die Übermittlung gelten dann die Datenschutzbestimmungen des von Ihnen gewählten Anbieters. Wählen Sie „Text kopieren“, wird der Text nur in die Zwischenablage Ihres Geräts kopiert.</p>
   <p>Ihre Anfrage löschen wir, sobald sie abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
   <p>Für E-Mails nutzen wir den Dienst Gmail der Google Ireland Limited (Irland). E-Mails an uns werden daher auf Servern von Google verarbeitet; eine Übermittlung in die USA ist möglich (EU-US Data Privacy Framework). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
 
