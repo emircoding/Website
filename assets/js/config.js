@@ -35,7 +35,7 @@ window.AZN_CONFIG = {
   // Kunden-ID (meist 8-stellig) – SO FINDEN: home.mobile.de/AutomobilzentrumNagold im Browser öffnen,
   // auf „Über uns“ / „Impressum“ / ein Fahrzeug tippen → in der Adresszeile steht "customerId=12345678".
   // Hier die Zahl eintragen (oder einfach die ganze Adresse mit customerId=… hineinkopieren).
-  mobileDeCustomerId: "",
+  mobileDeCustomerId: "49470896",
 
   // Adresse der Händlerseite auf mobile.de (für „In neuem Tab öffnen“ / „Direkt auf mobile.de ansehen“)
   mobileDeUrl: "https://home.mobile.de/AutomobilzentrumNagold",
