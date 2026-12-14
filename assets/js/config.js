@@ -47,7 +47,7 @@ window.AZN_CONFIG = {
   // ===== Fahrzeugankauf =====
   // Der Ankauf hat eine eigene Website „Ankauf Station“ (Repository „ankaufstatiom“). Alle „Ankauf“-Links
   // der Hauptseite führen dorthin; alte Links auf …/#ankauf werden automatisch weitergeleitet.
-  ankaufUrl: "https://ankaufstation.automobilzentrumnagold.de",
+  ankaufUrl: "https://ankaufstatiom.gaarayyyfna.workers.dev",
 
   // ===== Formulare =====
   // "mail"   = Absenden öffnet ein Auswahl-Menü (Mail-App, Gmail, Outlook, WhatsApp) mit fertiger E-Mail.
