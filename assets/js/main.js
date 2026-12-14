@@ -4,6 +4,12 @@
 (function () {
   "use strict";
   var C = window.AZN_CONFIG || {};
+
+  /* ---------- Alte Links auf …/#ankauf → eigene Ankauf-Website ---------- */
+  var ankaufUrl = String(C.ankaufUrl || "").trim();
+  function toAnkauf() { if (ankaufUrl && /^#ankauf\b/i.test(location.hash)) { location.replace(ankaufUrl); return true; } }
+  if (toAnkauf()) return;
+  window.addEventListener("hashchange", toAnkauf);
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var root = document.documentElement;
@@ -62,7 +68,7 @@
     var G = C.google || {};
     var gprofile = G.profileUrl || maps;
     var mde = C.mobileDeUrl || mobileDeEmbedUrl();
-    var hrefs = { tel: "tel:" + C.phone, mail: "mailto:" + C.email, wa: "https://wa.me/" + C.whatsapp, maps: maps, mobilede: mde, gprofile: gprofile, greview: G.reviewUrl || gprofile };
+    var hrefs = { tel: "tel:" + C.phone, mail: "mailto:" + C.email, wa: "https://wa.me/" + C.whatsapp, maps: maps, mobilede: mde, ankauf: ankaufUrl, gprofile: gprofile, greview: G.reviewUrl || gprofile };
     document.querySelectorAll("[data-href]").forEach(function (el) {
       var h = hrefs[el.getAttribute("data-href")];
       if (h) el.setAttribute("href", h);

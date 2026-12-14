@@ -14,6 +14,14 @@ const V = { css: ver("assets/css/style.css"), config: ver("assets/js/config.js")
 // Leer = die Seite funktioniert unter jeder Adresse (z. B. pages.dev), nur ohne diese Extras.
 const SITE = "https://automobilzentrumnagold.de";
 
+// Firmendaten aus assets/js/config.js direkt in die Seiten schreiben (Impressum & Co. stehen damit
+// auch ohne JavaScript, für Google und für Vorlese-Programme vollständig da; main.js setzt sie zusätzlich).
+const cfgBox = { window: {} };
+vm.runInNewContext(readFileSync(OUT + "assets/js/config.js", "utf8"), cfgBox);
+const C = cfgBox.window.AZN_CONFIG || {};
+// Eigene Ankauf-Website (config.js → ankaufUrl). Alle „Ankauf“-Links führen dorthin.
+const ANKAUF = String(C.ankaufUrl || "").replace(/\/+$/, "") + "/";
+
 const I = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -50,7 +58,7 @@ const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 const nav = [
   ["fahrzeuge.html", "Fahrzeuge", "fahrzeuge"],
   ["/#leistungen", "Leistungen", "leistungen"],
-  ["/#ankauf", "Ankauf", "ankauf"],
+  [ANKAUF, "Ankauf", "ankauf"],
   ["/#kontakt", "Kontakt", "kontakt"],
 ];
 
@@ -142,7 +150,7 @@ const footer = `
       <div>
         <h5>Service</h5>
         <ul>
-          <li><a href="/#ankauf">Fahrzeugankauf</a></li>
+          <li><a data-href="ankauf" href="${ANKAUF}">Fahrzeugankauf</a></li>
           <li><a href="/#leistungen">Finanzierung</a></li>
           <li><a href="/#leistungen">Inzahlungnahme</a></li>
           <li><a href="/#kontakt">Probefahrt vereinbaren</a></li>
@@ -203,7 +211,7 @@ ${header("")}
       <div class="hero__bottom">
         <div class="hero__ctas">
           <a class="btn" href="fahrzeuge.html">Fahrzeuge entdecken ${I.arrow}</a>
-          <a class="link-arrow" href="#ankauf">Auto verkaufen ${I.arrow}</a>
+          <a class="link-arrow" data-href="ankauf" href="${ANKAUF}">Auto verkaufen ${I.arrow}</a>
         </div>
         <p class="hero__meta">Ankauf<br>Verkauf<br>Finanzierung</p>
       </div>
@@ -240,7 +248,7 @@ ${header("")}
           <span class="service__icon">${I.key}</span>
           <h3>Ankauf &amp; Inzahlungnahme</h3>
           <p>Faire Bewertung, schnelle Abwicklung und sofortige Auszahlung. Wir kaufen Ihr Auto – alle Marken.</p>
-          <a class="link-arrow" href="#ankauf">Auto bewerten ${I.arrow}</a>
+          <a class="link-arrow" data-href="ankauf" href="${ANKAUF}">Auto bewerten ${I.arrow}</a>
         </article>
         <article class="service" data-reveal style="--d:.2s">
           <span class="service__num">03</span>
@@ -317,61 +325,6 @@ ${header("")}
         <div class="step" data-reveal style="--d:.16s"><h3>Finanzieren</h3><p>Barkauf, Finanzierung oder Inzahlungnahme – ganz wie es für Sie passt.</p></div>
         <div class="step" data-reveal style="--d:.24s"><h3>Losfahren</h3><p>Auf Wunsch mit Zulassung und frisch aufbereitet. Gute Fahrt!</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="ankauf">
-    <div class="container ankauf">
-      <div class="ankauf__intro">
-        <span class="eyebrow" data-reveal>Fahrzeugankauf</span>
-        <h2 class="section__title" data-split>Ihr Auto.<br><em>Unser bestes Angebot.</em></h2>
-        <p class="lead" data-reveal style="margin-top:20px">Tragen Sie die Daten Ihres Fahrzeugs ein – wir melden uns schnellstmöglich mit einem Angebot.</p>
-        <ul class="checklist">
-          <li data-reveal style="--d:0s">${I.check}<span><strong>Kostenlose Bewertung</strong> – vor Ort oder anhand von Fotos</span></li>
-          <li data-reveal style="--d:.06s">${I.check}<span><strong>Sofortige Auszahlung</strong> – bar oder per Überweisung</span></li>
-          <li data-reveal style="--d:.12s">${I.check}<span><strong>Abmeldung inklusive</strong> – wir kümmern uns um den Papierkram</span></li>
-          <li data-reveal style="--d:.18s">${I.check}<span><strong>Alle Marken &amp; Modelle</strong> – auch mit hoher Laufleistung</span></li>
-        </ul>
-        <a class="link-arrow" data-href="wa" href="#" target="_blank" rel="noopener" data-reveal>Fotos per WhatsApp schicken ${I.arrow}</a>
-      </div>
-      <form class="form form--ankauf" data-ankauf-form data-reveal novalidate>
-        <h3>Fahrzeug bewerten lassen</h3>
-        <p class="form__sub">Kostenlos und unverbindlich.</p>
-        <p class="form__group">Ihr Fahrzeug</p>
-          <div class="field"><label for="a-make">Marke *</label><input id="a-make" name="make" placeholder="z. B. VW" required></div>
-          <div class="field"><label for="a-model">Modell *</label><input id="a-model" name="model" placeholder="z. B. Golf" required></div>
-          <div class="field"><label for="a-type">Fahrzeugtyp *</label><select id="a-type" name="type" required><option value="">Bitte wählen</option><option>Limousine</option><option>Kombi</option><option>SUV / Geländewagen</option><option>Kleinwagen</option><option>Cabrio / Roadster</option><option>Sportwagen / Coupé</option><option>Van / Kleinbus</option><option>Transporter</option><option>Sonstiges</option></select></div>
-          <div class="field"><label for="a-doors">Anzahl der Türen *</label><select id="a-doors" name="doors" required><option value="">Bitte wählen</option><option>2/3</option><option>4/5</option><option>6/7</option></select></div>
-          <div class="field"><label for="a-reg">Erstzulassung *</label><input id="a-reg" name="reg" placeholder="MM/JJJJ" required inputmode="numeric" maxlength="7" data-reg></div>
-          <div class="field"><label for="a-km">Kilometerstand *</label><input id="a-km" name="km" placeholder="z. B. 85.000" required inputmode="numeric"></div>
-          <div class="field"><label for="a-fuel">Kraftstoffart *</label><select id="a-fuel" name="fuel" required><option value="">Bitte wählen</option><option>Benzin</option><option>Diesel</option><option>Hybrid (Benzin/Elektro)</option><option>Plug-in-Hybrid</option><option>Elektro</option><option>Autogas (LPG)</option><option>Erdgas (CNG)</option><option>Sonstige</option></select></div>
-          <div class="field"><label for="a-gear">Getriebe *</label><select id="a-gear" name="gear" required><option value="">Bitte wählen</option><option>Schaltgetriebe</option><option>Automatik</option></select></div>
-          <div class="field field--full"><label for="a-price">Preis</label><input id="a-price" name="price" placeholder="Ihre Preisvorstellung in €" inputmode="numeric"></div>
-        <p class="form__group" data-server-only hidden>Fotos <span class="form__opt">(optional)</span></p>
-        <div class="uploader" data-uploader data-server-only hidden>
-          <label class="uploader__drop" for="a-photos" data-uploader-drop>
-            <input class="sr-only" id="a-photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" multiple data-uploader-input>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/><path d="M18 3v4M16 5h4"/></svg>
-            <strong>Fotos hinzufügen</strong>
-            <span>Bis zu 10 Bilder – z. B. außen, innen, Tacho und Schäden</span>
-          </label>
-          <ul class="uploader__list" data-uploader-list></ul>
-          <p class="uploader__note" data-uploader-note>Die Fotos werden beim Absenden zusammen mit Ihren Angaben als PDF an uns geschickt – nicht auf der Website gespeichert.</p>
-        </div>
-        <p class="form__hint" data-mail-only>📎 <strong>Fotos?</strong> Die hängen Sie im nächsten Schritt einfach direkt an Ihre E-Mail an – am besten außen, innen, Tacho und eventuelle Schäden.</p>
-        <p class="form__group">Ihre Kontaktdaten</p>
-          <div class="field"><label for="a-name">Name *</label><input id="a-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="a-phone">Telefon *</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-          <div class="field field--full"><label for="a-email">E-Mail</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-          <div class="field field--full"><label for="a-note">Anmerkungen (optional)</label><textarea id="a-note" name="message" rows="3" placeholder="z. B. Unfallfrei, Scheckheft, TÜV bis …"></textarea></div>
-        <input type="hidden" name="art" value="ankauf">
-        <div class="hp" aria-hidden="true"><label>Website <input name="website_url" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form__actions">
-          <button class="btn" type="submit">Anfrage absenden ${I.arrow}</button>
-          <button class="btn btn--ghost" type="button" data-wa-send>${I.chat} Per WhatsApp</button>
-        </div>
-        <p class="form__note">Beim Absenden wählen Sie Ihre E-Mail-App (oder WhatsApp) – die Nachricht an uns ist dort fertig vorbereitet. Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage, mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-      </form>
     </div>
   </section>
 
@@ -573,9 +526,6 @@ const datenschutz = legalPage("Datenschutz", "/datenschutz", "Datenschutz", `
   <p>Ihre Anfrage löschen wir, sobald sie abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
   <p>Für E-Mails nutzen wir den Dienst Gmail der Google Ireland Limited (Irland). E-Mails an uns werden daher auf Servern von Google verarbeitet; eine Übermittlung in die USA ist möglich (EU-US Data Privacy Framework). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
 
-  <h3>Fotos beim Fahrzeugankauf</h3>
-  <p>Fotos Ihres Fahrzeugs können Sie freiwillig an Ihre E-Mail bzw. WhatsApp-Nachricht an uns anhängen. Wir verwenden sie ausschließlich zur Bewertung Ihres Fahrzeugs (Art. 6 Abs. 1 lit. b DSGVO). Bitte senden Sie keine Fotos, auf denen andere Personen zu erkennen sind.</p>
-
   <h3>Kundenbewertungen</h3>
   <p>Auf unserer Startseite zeigen wir ausgewählte Bewertungen, die Kundinnen und Kunden öffentlich in unserem Google-Unternehmensprofil abgegeben haben, mit abgekürztem Namen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung von Kundenmeinungen). Wenn Sie nicht möchten, dass Ihre Bewertung hier erscheint, genügt eine kurze Nachricht an uns. Die Bewertungen werden nicht von Google geladen; es entsteht keine Verbindung zu Google, solange Sie nicht auf einen Google-Link klicken.</p>
 
@@ -635,11 +585,6 @@ const rel = (c, isIndex) => c
   .replaceAll('href="/site.webmanifest"', 'href="site.webmanifest"')
   .replaceAll('href="/#', isIndex ? 'href="#' : 'href="index.html#')
   .replaceAll('href="/"', 'href="index.html"');
-// Firmendaten aus assets/js/config.js direkt in die Seiten schreiben (Impressum & Co. stehen damit
-// auch ohne JavaScript, für Google und für Vorlese-Programme vollständig da; main.js setzt sie zusätzlich).
-const cfgBox = { window: {} };
-vm.runInNewContext(readFileSync(OUT + "assets/js/config.js", "utf8"), cfgBox);
-const C = cfgBox.window.AZN_CONFIG || {};
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CFG = {
   name: C.name, legalName: C.legalName || C.name, owner: C.owner, street: C.street, zipcity: `${C.zip || ""} ${C.city || ""}`.trim(),

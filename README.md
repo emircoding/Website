@@ -16,7 +16,7 @@ assets/css/style.css  Design & Animationen
 assets/img/           Logo, Icons, Vorschaubild
 assets/fonts/         Schriften (lokal → DSGVO-konform, kein Google Fonts)
 _headers              Sicherheits- & Cache-Einstellungen (nur Cloudflare Pages)
-api/                  Formular-Versand per E-Mail + PDF beim Ankauf (PHP)
+api/                  Formular-Versand per E-Mail (PHP, nur für formMode "server")
 .htaccess             Einstellungen für normale Webhoster (Apache)
 ```
 
@@ -82,6 +82,13 @@ Falls mobile.de Ihnen im Händlerbereich einen anderen Einbindungs-Link nennt, d
 
 Auf der Startseite gibt es dazu einen animierten Teaser „Unser Bestand – live von mobile.de“, der auf die Fahrzeugseite führt.
 
+## Fahrzeugankauf → eigene Website
+
+Der Ankauf läuft über eine **eigene Website** im gleichen Design: **https://ankauf.automobilzentrumnagold.de** (Repository `ankauf-nagold`).
+Alle „Ankauf“-Links dieser Seite (Menü, „Auto verkaufen“, „Auto bewerten“, Footer) führen dorthin. Alte Links auf `…/#ankauf` werden automatisch weitergeleitet.
+Die Adresse steht in `assets/js/config.js` unter `ankaufUrl`.
+⚠️ Die Ankauf-Seite hat ihre **eigene** `config.js` – ändern sich Adresse, Telefon oder E-Mail, bitte **in beiden Repositories** anpassen.
+
 ## 5. Formulare (Einstellung `formMode` in config.js)
 
 **Aktuell: `formMode: "mail"`** – funktioniert überall, ohne Server.
@@ -92,7 +99,7 @@ Beim Absenden öffnet sich ein Auswahl-Menü **„Womit möchten Sie senden?“*
 
 In der gewählten App ist die E-Mail fertig vorbereitet (Empfänger, Betreff, freundlich formulierter Text mit allen Angaben). Fotos hängt der Kunde dort selbst an. Fehlende Pflichtfelder werden vorher rot markiert.
 
-**Später mit Webspace + PHP: `formMode: "server"`** – dann senden die Formulare direkt (ohne Mail-App), beim Ankauf mit Foto-Upload und PDF-Anhang (Ordner `api/`). Beim Umschalten bitte Bescheid geben, damit die Datenschutzerklärung angepasst wird.
+**Später mit Webspace + PHP: `formMode: "server"`** – dann senden die Formulare direkt (ohne Mail-App) über den Ordner `api/`. Beim Umschalten bitte Bescheid geben, damit die Datenschutzerklärung angepasst wird.
 
 ## 7. Google-Bewertungen
 
